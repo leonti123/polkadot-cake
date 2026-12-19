@@ -154,7 +154,7 @@ form.addEventListener('submit',async e=>{
     ok=(await res.json()).ok===true;
   }catch(err){}
   btn.disabled=false;btn.textContent='Отправить заявку';
-  if(ok){btn.hidden=true;$('#sent').hidden=false}else $('#fallback').hidden=false;
+  if(ok){btn.hidden=true;$('#sent').hidden=false;if(window.goal)goal('lead')}else $('#fallback').hidden=false;
 });
 
 renderTabs();renderGrid();calc();
